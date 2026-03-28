@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A+ Decoder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-a"></div>
+    <div class="page-glow glow-b"></div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark">A+</div>
+          <div>
+            <p class="micro-label">Assignment copilot</p>
+            <h1>A+ Decoder</h1>
+          </div>
+        </div>
+
+        <div class="art-card">
+          <div class="art-badge">live study mode</div>
+          <svg viewBox="0 0 320 220" class="artwork" aria-hidden="true">
+            <rect x="22" y="24" width="140" height="112" rx="0" fill="#12261d" stroke="#2d5f49"/>
+            <rect x="148" y="58" width="150" height="122" rx="0" fill="#f2f7f3" />
+            <rect x="162" y="76" width="92" height="10" rx="0" fill="#8ab99f" opacity="0.7"/>
+            <rect x="162" y="96" width="110" height="7" rx="0" fill="#b8cfc1"/>
+            <rect x="162" y="110" width="122" height="7" rx="0" fill="#b8cfc1"/>
+            <rect x="162" y="124" width="86" height="7" rx="0" fill="#b8cfc1"/>
+            <rect x="40" y="44" width="92" height="14" rx="0" fill="#2e6b51"/>
+            <rect x="40" y="68" width="74" height="10" rx="0" fill="#7bb393"/>
+            <rect x="40" y="86" width="58" height="10" rx="0" fill="#7bb393"/>
+            <path d="M208 32 l18 18 l-18 18" fill="none" stroke="#7db094" stroke-width="10" stroke-linecap="square"/>
+            <path d="M236 68 h36" fill="none" stroke="#d7e3db" stroke-width="12" stroke-linecap="square"/>
+            <circle cx="274" cy="40" r="15" fill="#d8f36a"/>
+          </svg>
+          <p>Minimal workspace for decoding, rewriting, and finishing assignments without the messy chatbot feel.</p>
+        </div>
+
+        <div class="usage-card">
+          <div class="usage-head">
+            <span>Daily usage</span>
+            <span id="usageLabel">0 / 5</span>
+          </div>
+          <div class="usage-track"><div id="usageFill" class="usage-fill"></div></div>
+          <button id="upgradeBtnSidebar" class="outline-btn full">Go Pro</button>
+        </div>
+
+        <div class="history-panel">
+          <div class="history-head">
+            <h2>History</h2>
+            <button id="clearHistoryBtn" class="text-btn">Clear</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <nav class="tabs" role="tablist" aria-label="Workspace tabs">
+            <button class="tab active" data-tab="decode" role="tab" aria-selected="true">Decode</button>
+            <button class="tab" data-tab="rewrite" role="tab" aria-selected="false">Rewrite</button>
+            <button class="tab" data-tab="chat" role="tab" aria-selected="false">Chat</button>
+          </nav>
+
+          <div class="top-actions">
+            <div id="statusPill" class="status-pill ready">Ready</div>
+            <button id="upgradeBtnTop" class="outline-btn">Upgrade</button>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <div class="workspace-grid">
+            <section class="composer-panel">
+              <div class="panel-copy">
+                <p class="micro-label" id="panelEyebrow">Decode mode</p>
+                <h3 id="panelTitle">Get the clearest full-credit plan.</h3>
+                <p id="panelSubtitle">Paste the assignment and get an organized path instead of a long wall of text.</p>
+              </div>
+
+              <label class="field-label" for="assignmentInput">Assignment</label>
+              <textarea id="assignmentInput" placeholder="Paste the full prompt, rubric, instructions, or grading notes..."></textarea>
+
+              <div id="chatWrap" class="hidden">
+                <label class="field-label" for="chatInput">Message</label>
+                <textarea id="chatInput" class="chat-input" placeholder="Ask for a draft, outline, ideas, or direct help..."></textarea>
+              </div>
+
+              <div class="quick-notes">
+                <span>focused output</span>
+                <span>clean steps</span>
+                <span>history saved</span>
+              </div>
+
+              <div class="action-row">
+                <button id="runBtn" class="primary-btn">
+                  <span id="runBtnText">Decode</span>
+                  <span id="runSpinner" class="spinner hidden"></span>
+                </button>
+                <button id="clearBtn" class="outline-btn">Clear</button>
+              </div>
+            </section>
+
+            <section class="results-panel">
+              <div id="errorBox" class="error-box hidden"></div>
+
+              <div id="paywallBox" class="paywall-box hidden">
+                <div>
+                  <p class="micro-label">Free limit reached</p>
+                  <h4>Come back tomorrow or upgrade for unlimited use.</h4>
+                  <p>This paywall is ready for Stripe hookup next.</p>
+                </div>
+                <button id="paywallUpgradeBtn" class="primary-btn small">Upgrade</button>
+              </div>
+
+              <div id="emptyState" class="empty-state">
+                <div class="empty-visual">
+                  <div class="empty-line long"></div>
+                  <div class="empty-line mid"></div>
+                  <div class="empty-line short"></div>
+                </div>
+                <h4>Results show up here.</h4>
+                <p>Use Decode for the full-credit path, Rewrite for cleaner instructions, and Chat for assignment help.</p>
+              </div>
+
+              <div id="resultContent" class="result-content hidden"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="upgradeModal" class="modal hidden">
+      <div class="modal-card">
+        <button id="closeModalBtn" class="close-btn">×</button>
+        <p class="micro-label">A+ Decoder Pro</p>
+        <h3>Upgrade when you are ready.</h3>
+        <div class="modal-grid">
+          <div>
+            <strong>Included</strong>
+            <ul class="modal-list">
+              <li>Unlimited decode, rewrite, and chat</li>
+              <li>Longer prompts and faster output</li>
+              <li>Saved history across devices</li>
+              <li>Future rubric scoring and uploads</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Best for</strong>
+            <ul class="modal-list">
+              <li>Weekly assignment heavy use</li>
+              <li>Essay and discussion classes</li>
+              <li>Students who want one workflow</li>
+            </ul>
+          </div>
+        </div>
+        <a class="primary-btn modal-cta" href="#">Connect Stripe later</a>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
